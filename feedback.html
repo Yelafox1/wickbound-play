@@ -9,14 +9,24 @@
 <body><main>
 <p class="kicker">Playtest slice</p>
 <h1>Feedback</h1>
-<p class="muted">Short answers are perfect. Skip art, sound, the title, the Sexton sprite and menus.</p>
+<p class="muted">Short answers are perfect. This slice has two yards: the Parish and the Fen. The clock counts down: the mid-night boss arrives at 14:00 (6:00 LEFT on the clock) — the Pale Bell in the Parish, the Rushlight Warden in the Fen. At 20:00 (0:00 on the clock) the Unlit comes; the night is already won, and dying still counts as a win. If you kill it, you can Hold the Light for bonus soot, or leave. Fen art is still a placeholder, so skip notes on Fen art.</p>
 <form id="f">
 <label for="version">Game version (the "build" code on the end screen, title or pause screen)</label>
 <input id="version" name="version" placeholder="e.g. 71d1dfe" />
+<label for="yard">Which yard did you play?</label>
+<select id="yard" name="yard">
+<option value="">Pick one</option>
+<option>The Parish</option>
+<option>The Fen</option>
+<option>Both</option>
+<option>Not sure</option>
+</select>
 <label for="result">Did you win or die? If you died, what time did it say?</label>
 <input id="result" name="result" required placeholder="e.g. died at 6:40" />
-<label for="boss">Did you reach the boss (the Pale Bell at 14:00)? Too easy, fair or too hard?</label>
+<label for="boss">Did you reach the mid-night boss at 14:00 (6:00 LEFT on the clock) — the Pale Bell in the Parish, or the Rushlight Warden in the Fen? Too easy, fair or too hard?</label>
 <input id="boss" name="boss" required placeholder="e.g. reached it, fair" />
+<label for="closer">Did you reach the Unlit at 20:00 (0:00 on the clock)? If you killed it, did you Hold the Light? If you died to it, how did that feel?</label>
+<input id="closer" name="closer" placeholder="e.g. reached the Unlit, killed it and held / died during the Unlit / didn't reach it" />
 <label for="boring">When, if ever, did it feel boring or too easy? Roughly what time?</label>
 <input id="boring" name="boring" placeholder="e.g. never / around 5:00" />
 <label for="wax">Did you understand the wax/light rule without help? (yes/no)</label>
@@ -43,7 +53,7 @@
 </form>
 <div class="nav"><a class="btn ghost" href="./">Play</a><a class="btn ghost" href="./faq.html">FAQ</a></div>
 <script>
-const ids = ["version", "result", "boss", "boring", "wax", "build", "tries", "lean", "broken"];
+const ids = ["version", "yard", "result", "boss", "closer", "boring", "wax", "build", "tries", "lean", "broken"];
 // Pre-fill from the game's end-screen link (?version=&result=&boss=&build=&tries=).
 const pre = new URLSearchParams(location.search);
 for (const i of ids) {

@@ -5,12 +5,21 @@ labels: ["playtest"]
 body:
   - type: markdown
     attributes:
-      value: "Thanks for playing! Short answers are perfect. Skip art, sound, title, the Sexton sprite and menus. Those are placeholders."
+      value: "Thanks for playing! Short answers are perfect. This slice has two yards: the Parish and the Fen. The clock counts down: the mid-night boss arrives at 14:00 (6:00 LEFT on the clock) — the Pale Bell in the Parish, the Rushlight Warden in the Fen. At 20:00 (0:00 on the clock) the Unlit comes; the night is already won, and dying still counts as a win. If you kill it, you can Hold the Light for bonus soot, or leave. Fen art is still a placeholder, so skip notes on Fen art."
   - type: input
     id: version
     attributes:
       label: Game version (the "build" code on the end screen, title or pause screen)
       placeholder: "e.g. 71d1dfe"
+  - type: dropdown
+    id: yard
+    attributes:
+      label: Which yard did you play?
+      options:
+        - The Parish
+        - The Fen
+        - Both
+        - Not sure
   - type: input
     id: result
     attributes:
@@ -21,10 +30,15 @@ body:
   - type: input
     id: boss
     attributes:
-      label: Did you reach the boss (the Pale Bell at 8:00)? Too easy, fair or too hard?
+      label: Did you reach the mid-night boss at 14:00 (6:00 LEFT on the clock) — the Pale Bell in the Parish, or the Rushlight Warden in the Fen? Too easy, fair or too hard?
       placeholder: "e.g. reached it, fair"
     validations:
       required: true
+  - type: input
+    id: closer
+    attributes:
+      label: Did you reach the Unlit at 20:00 (0:00 on the clock)? If you killed it, did you Hold the Light? If you died to it, how did that feel?
+      placeholder: "e.g. reached the Unlit, killed it and held / died during the Unlit / didn't reach it"
   - type: input
     id: boring
     attributes:
