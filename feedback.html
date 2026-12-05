@@ -9,10 +9,10 @@
 <body><main>
 <p class="kicker">Playtest slice</p>
 <h1>Feedback</h1>
-<p class="muted">Short answers are perfect. This slice has two yards: the Parish and the Fen. The clock counts down: the mid-night boss arrives at 14:00 (6:00 LEFT on the clock) — the Pale Bell in the Parish, the Rushlight Warden in the Fen. At 20:00 (0:00 on the clock) the Unlit comes; the night is already won, and dying still counts as a win. If you kill it, you can Hold the Light for bonus soot, or leave. Fen art is still a placeholder, so skip notes on Fen art.</p>
+<p class="muted">Short answers are perfect. This slice has two yards: the Parish and the Fen. The clock counts down: at 14:00 (6:00 LEFT on the clock) the mid-night boss arrives — the Pale Bell in the Parish, the Rushlight Warden in the Fen. At 20:00 (0:00 on the clock) the field clears and a hard, killable Unlit comes. The night is already won, and dying to it still counts as a win. If you kill it, you can Hold the Light or Leave, and you get a chest and a little soot. Art, menus, and the Fen's look are still placeholders, so please don't judge the final art. Notes on how it plays, the Unlit fight, the Fen and the Peat, and how it sits on a phone are very welcome.</p>
 <form id="f">
 <label for="version">Game version (the "build" code on the end screen, title or pause screen)</label>
-<input id="version" name="version" placeholder="e.g. 71d1dfe" />
+<input id="version" name="version" placeholder="e.g. 8381658" />
 <label for="yard">Which yard did you play?</label>
 <select id="yard" name="yard">
 <option value="">Pick one</option>
@@ -21,16 +21,16 @@
 <option>Both</option>
 <option>Not sure</option>
 </select>
+<label for="device">What device and browser did you use?</label>
+<input id="device" name="device" placeholder="e.g. iPhone Safari, iPad Safari, Windows Chrome" />
 <label for="result">Did you win or die? If you died, what time did it say?</label>
-<input id="result" name="result" required placeholder="e.g. died at 6:40" />
-<label for="boss">Did you reach the mid-night boss at 14:00 (6:00 LEFT on the clock) — the Pale Bell in the Parish, or the Rushlight Warden in the Fen? Too easy, fair or too hard?</label>
-<input id="boss" name="boss" required placeholder="e.g. reached it, fair" />
-<label for="closer">Did you reach the Unlit at 20:00 (0:00 on the clock)? If you killed it, did you Hold the Light? If you died to it, how did that feel?</label>
-<input id="closer" name="closer" placeholder="e.g. reached the Unlit, killed it and held / died during the Unlit / didn't reach it" />
-<label for="boring">When, if ever, did it feel boring or too easy? Roughly what time?</label>
-<input id="boring" name="boring" placeholder="e.g. never / around 5:00" />
-<label for="wax">Did you understand the wax/light rule without help? (yes/no)</label>
-<input id="wax" name="wax" required placeholder="yes or no" />
+<input id="result" name="result" required placeholder="e.g. died at 6:40 / won, died to the Unlit" />
+<label for="boss">Did you reach the mid-night boss at 14:00 (6:00 LEFT on the clock) — the Pale Bell in the Parish, or the Rushlight Warden in the Fen? If you killed it, about how long did the fight take, or what time was left? Too easy, fair, or too hard?</label>
+<input id="boss" name="boss" required placeholder="e.g. reached it, killed in about 40s (5:20 LEFT), fair" />
+<label for="closer">Did you reach the Unlit at 20:00 (0:00 on the clock)? Did you kill it? If you died to it, about how long were you alive and what killed you? Did it feel fair, too hard, or too easy?</label>
+<input id="closer" name="closer" placeholder="e.g. reached it, died after about 20s to touches, felt hard but fair / didn't reach it" />
+<label for="hold">If you killed the Unlit, did you Hold the Light or Leave, and why?</label>
+<input id="hold" name="hold" placeholder="e.g. Held, wanted the bonus soot / Left, I was done / didn't kill it" />
 <label for="build">Which build did you play?</label>
 <select id="build" name="build">
 <option value="">Pick one</option>
@@ -39,12 +39,12 @@
 <option>Hybrid (both)</option>
 <option>Not sure</option>
 </select>
-<label for="tries">How many tries until your first win?</label>
-<input id="tries" name="tries" placeholder="a number, or 'not won yet'" />
-<label for="lean">Did you build Bright, Ember or Hybrid, and did it feel different?</label>
-<input id="lean" name="lean" placeholder="e.g. Bright, yes it felt different" />
-<label for="broken">Anything broken or stuttering? Any questions for the dev?</label>
-<textarea id="broken" name="broken" placeholder="- enemies froze at 7:10&#10;- Q: how do evolutions work?"></textarea>
+<label for="tries">How many tries until your first win, and how many times have you fought the Unlit?</label>
+<input id="tries" name="tries" placeholder="e.g. won on try 4, fought the Unlit twice / not won yet, no Unlit yet" />
+<label for="broken">Anything broken or stuttering?</label>
+<textarea id="broken" name="broken" placeholder="e.g. enemies froze at 7:10 / a toast covered the timer on my iPhone"></textarea>
+<label for="notes">Anything else you want to mention? Questions for the dev are welcome too.</label>
+<textarea id="notes" name="notes" placeholder="e.g. the Peat was a good landmark / the Unlit in the water felt fair"></textarea>
 <div class="nav">
 <button class="btn" type="submit">Send via GitHub</button>
 <button class="btn ghost" type="button" id="copy">Copy my answers</button>
@@ -53,7 +53,7 @@
 </form>
 <div class="nav"><a class="btn ghost" href="./">Play</a><a class="btn ghost" href="./faq.html">FAQ</a></div>
 <script>
-const ids = ["version", "yard", "result", "boss", "closer", "boring", "wax", "build", "tries", "lean", "broken"];
+const ids = ["version", "yard", "device", "result", "boss", "closer", "hold", "build", "tries", "broken", "notes"];
 // Pre-fill from the game's end-screen link (?version=&result=&boss=&build=&tries=).
 const pre = new URLSearchParams(location.search);
 for (const i of ids) {

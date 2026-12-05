@@ -5,12 +5,12 @@ labels: ["playtest"]
 body:
   - type: markdown
     attributes:
-      value: "Thanks for playing! Short answers are perfect. This slice has two yards: the Parish and the Fen. The clock counts down: the mid-night boss arrives at 14:00 (6:00 LEFT on the clock) — the Pale Bell in the Parish, the Rushlight Warden in the Fen. At 20:00 (0:00 on the clock) the Unlit comes; the night is already won, and dying still counts as a win. If you kill it, you can Hold the Light for bonus soot, or leave. Fen art is still a placeholder, so skip notes on Fen art."
+      value: "Thanks for playing! Short answers are perfect. This slice has two yards: the Parish and the Fen. The clock counts down: at 14:00 (6:00 LEFT on the clock) the mid-night boss arrives — the Pale Bell in the Parish, the Rushlight Warden in the Fen. At 20:00 (0:00 on the clock) the field clears and a hard, killable Unlit comes. The night is already won, and dying to it still counts as a win. If you kill it, you can Hold the Light or Leave, and you get a chest and a little soot. Art, menus, and the Fen's look are still placeholders, so please don't judge the final art. Notes on how it plays, the Unlit fight, the Fen and the Peat, and how it sits on a phone are very welcome."
   - type: input
     id: version
     attributes:
       label: Game version (the "build" code on the end screen, title or pause screen)
-      placeholder: "e.g. 71d1dfe"
+      placeholder: "e.g. 8381658"
   - type: dropdown
     id: yard
     attributes:
@@ -21,36 +21,34 @@ body:
         - Both
         - Not sure
   - type: input
+    id: device
+    attributes:
+      label: What device and browser did you use?
+      placeholder: "e.g. iPhone Safari, iPad Safari, Windows Chrome"
+  - type: input
     id: result
     attributes:
       label: Did you win or die? If you died, what time did it say?
-      placeholder: "e.g. died at 6:40"
+      placeholder: "e.g. died at 6:40 / won, died to the Unlit"
     validations:
       required: true
   - type: input
     id: boss
     attributes:
-      label: Did you reach the mid-night boss at 14:00 (6:00 LEFT on the clock) — the Pale Bell in the Parish, or the Rushlight Warden in the Fen? Too easy, fair or too hard?
-      placeholder: "e.g. reached it, fair"
+      label: Did you reach the mid-night boss at 14:00 (6:00 LEFT on the clock) — the Pale Bell in the Parish, or the Rushlight Warden in the Fen? If you killed it, about how long did the fight take, or what time was left? Too easy, fair, or too hard?
+      placeholder: "e.g. reached it, killed in about 40s (5:20 LEFT), fair"
     validations:
       required: true
   - type: input
     id: closer
     attributes:
-      label: Did you reach the Unlit at 20:00 (0:00 on the clock)? If you killed it, did you Hold the Light? If you died to it, how did that feel?
-      placeholder: "e.g. reached the Unlit, killed it and held / died during the Unlit / didn't reach it"
+      label: Did you reach the Unlit at 20:00 (0:00 on the clock)? Did you kill it? If you died to it, about how long were you alive and what killed you? Did it feel fair, too hard, or too easy?
+      placeholder: "e.g. reached it, died after about 20s to touches, felt hard but fair / didn't reach it"
   - type: input
-    id: boring
+    id: hold
     attributes:
-      label: When, if ever, did it feel boring or too easy? Roughly what time?
-      placeholder: "e.g. never / around 5:00"
-  - type: input
-    id: wax
-    attributes:
-      label: Did you understand the wax/light rule without help? (yes/no)
-      placeholder: "yes or no"
-    validations:
-      required: true
+      label: If you killed the Unlit, did you Hold the Light or Leave, and why?
+      placeholder: "e.g. Held, wanted the bonus soot / Left, I was done / didn't kill it"
   - type: dropdown
     id: build
     attributes:
@@ -63,15 +61,15 @@ body:
   - type: input
     id: tries
     attributes:
-      label: How many tries until your first win?
-      placeholder: "a number, or 'not won yet'"
-  - type: input
-    id: lean
-    attributes:
-      label: Did you build Bright, Ember or Hybrid, and did it feel different?
-      placeholder: "e.g. Bright, yes it felt different"
+      label: How many tries until your first win, and how many times have you fought the Unlit?
+      placeholder: "e.g. won on try 4, fought the Unlit twice / not won yet, no Unlit yet"
   - type: textarea
     id: broken
     attributes:
-      label: Anything broken or stuttering? Any questions for the dev?
-      placeholder: "- enemies froze at 7:10\n- Q: how do evolutions work?"
+      label: Anything broken or stuttering?
+      placeholder: "e.g. enemies froze at 7:10 / a toast covered the timer on my iPhone"
+  - type: textarea
+    id: notes
+    attributes:
+      label: Anything else you want to mention? Questions for the dev are welcome too.
+      placeholder: "e.g. the Peat was a good landmark / the Unlit in the water felt fair"
