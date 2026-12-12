@@ -31,12 +31,15 @@
 <input id="closer" name="closer" placeholder="e.g. reached it, died after about 20s to touches, felt hard but fair / didn't reach it" />
 <label for="hold">If you killed the Unlit, did you Hold the Light or Leave, and why?</label>
 <input id="hold" name="hold" placeholder="e.g. Held, wanted the bonus soot / Left, I was done / didn't kill it" />
-<label for="build">Which build did you play?</label>
+<label for="build">Which weapon family was your build mostly (the one you held 2 or 3 of)?</label>
 <select id="build" name="build">
 <option value="">Pick one</option>
 <option>Bright</option>
 <option>Ember</option>
-<option>Hybrid (both)</option>
+<option>Shade</option>
+<option>Soot</option>
+<option>Toll</option>
+<option>Mixed families</option>
 <option>Not sure</option>
 </select>
 <label for="tries">How many tries until your first win, and how many times have you fought the Unlit?</label>
@@ -59,7 +62,6 @@ const pre = new URLSearchParams(location.search);
 for (const i of ids) {
   let v = pre.get(i);
   if (!v) continue;
-  if (i === "build" && v === "Hybrid") v = "Hybrid (both)";
   document.getElementById(i).value = v;
 }
 const qs = Object.fromEntries(ids.map((i) => [i, document.querySelector(`label[for=${i}]`).textContent]));

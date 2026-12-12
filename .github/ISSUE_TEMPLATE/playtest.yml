@@ -52,11 +52,14 @@ body:
   - type: dropdown
     id: build
     attributes:
-      label: Which build did you play?
+      label: Which weapon family was your build mostly (the one you held 2 or 3 of)?
       options:
         - Bright
         - Ember
-        - Hybrid (both)
+        - Shade
+        - Soot
+        - Toll
+        - Mixed families
         - Not sure
   - type: input
     id: tries
