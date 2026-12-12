@@ -1,0 +1,30 @@
+WICKBOUND DARK-GOTHIC HIT PACK - SOURCES & LICENSES (preview only; nothing added to the game repo)
+Compiled 2026-12-12. All raw source audio is CC0 1.0 / Public Domain Dedication. Attribution is not required (credited anyway).
+
+1) Kenney "Impact Sounds" (130 files) - by Kenney (kenney.nl) - License: CC0 1.0 Universal
+   Official page : https://kenney.nl/assets/impact-sounds   (page states "CC0 License")
+   Files fetched : unmodified .ogg from the public GitHub mirror, because kenney.nl's signed ZIP link returns 403/"forbidden" to curl:
+                   https://github.com/Boyquotes/kenney-impact-sounds-for-godot  (addons/kenney impact sounds/*.ogg)
+                   Mirror LICENSE (CC0 1.0 Universal legal code) saved at src/kenney/LICENSE.txt
+   Used          : impact_metal_medium_000/001/003/004, impact_punch_heavy_000/001, impact_punch_medium_001,
+                   impact_soft_medium_001, impact_soft_heavy_001, impact_wood_heavy_003, impact_wood_medium_000/001/002,
+                   impact_generic_light_000/003
+   Caveat        : the mirror's files were not hash-compared against Kenney's own ZIP (kenney.nl blocked the download).
+
+2) "Impact" by Iwan 'qubodup' Gabovitch - License: CC0
+   Page   : https://opengameart.org/content/impact
+   File   : https://opengameart.org/sites/default/files/qubodupImpact.7z
+   Used   : qubodupImpactMeat01, qubodupImpactMeat02, qubodupImpactStone, qubodupImpactWood
+
+3) "Punch" by Iwan 'qubodup' Gabovitch - License: CC0
+   Page   : https://opengameart.org/content/punch
+   File   : https://opengameart.org/sites/default/files/qubodupPunch.7z
+   Used   : qubodupPunch04
+
+PROCESSING (scripts: build_pack.py, render_preview.py). Each hit is a layered mix of the real recorded samples above, onset-aligned,
+trimmed, band-filtered and decay-shaped, then mastered: HP 50 Hz, LP 6 kHz (rolls off sibilance), -4.5 dB @ 200 Hz Q1.1 (boxy balloon),
++1.5 dB @ 85 Hz (weight), -1.5 dB @ 3.2 kHz, 3 ms raised-cosine attack, 40-70 ms fade-out, peak-normalized to -6 dBFS.
+No oscillators/synth tones are used. Sear = real ticks/knocks (Kenney generic/wood/metal) + HF band of qubodupImpactMeat01 and a
+low-passed Kenney punch thump, i.e. a processed, not a recorded, ember sound.
+
+PACK (pack/): hit-cleave-1, hit-cleave-2, hit-thud-1, hit-sear-1, hit-crunch-1  as .ogg (Vorbis q3 mono 44.1k) + .mp3 fallback (56 kbps mono)
